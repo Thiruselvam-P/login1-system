@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Register</title>
+  </head>
+  <body>
+    <form>
+      <input type="text" placeholder="Name" required /><br />
+      <input type="email" placeholder="Email" required /><br />
+      <input type="password" placeholder="Password" required /><br />
+      <button type="submit">Register</button>
+    </form>
+
+    <script>
+      const form = document.querySelector("form");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const name = form.elements[0].value;
+        const email = form.elements[1].value;
+        const password = form.elements[2].value;
+
+        const response = await fetch("/api/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name, email, password }),
+        });
+
+        let message;
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.includes("application/json")) {
+          const data = await response.json();
+          message = data.message || JSON.stringify(data);
+        } else {
+          message = await response.text();
+        }
+        if (response.ok) {
+          // Save user info to localStorage
+          localStorage.setItem("user", JSON.stringify({ name, email }));
+          window.location.href = "home.html";
+        } else {
+          alert(message);
+        }
+      });
+    </script>
+  </body>
+</html>

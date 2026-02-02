@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Home</title>
+  </head>
+  <body>
+    <h2 id="welcome"></h2>
+    <script>
+      // Get user info from localStorage
+      const user = JSON.parse(localStorage.getItem("user"));
+      if (user) {
+        document.getElementById(
+          "welcome"
+        ).textContent = `Hi, welcome ${user.name}! Your email is ${user.email}`;
+      } else {
+        document.getElementById("welcome").textContent =
+          "No user info found. Please login or register.";
+      }
+    </script>
+  </body>
+</html>
